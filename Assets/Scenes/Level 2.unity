@@ -392,6 +392,9 @@ MonoBehaviour:
   cameraTransform: {fileID: 0}
   movementForce: 1000
   maxFallSpeed: 50
+  fastFallMultiplier: 1.5
+  fallAccelerationRate: 100
+  fastFallForce: 500
 --- !u!114 &214893726
 MonoBehaviour:
   m_ObjectHideFlags: 0
