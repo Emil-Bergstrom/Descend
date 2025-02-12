@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
 
     public static void ResetProgress()
     {
-        Console.WriteLine("Reseted Progress.");
+        Console.WriteLine("Reseting Progress...");
         PlayerPrefs.DeleteAll();
     }
 

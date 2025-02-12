@@ -391,6 +391,7 @@ MonoBehaviour:
   rb: {fileID: 214893724}
   cameraTransform: {fileID: 0}
   movementForce: 1000
+  maxFallSpeed: 50
 --- !u!114 &214893726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1629,7 +1630,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7aefcec306156b243bfd7a1993a0a7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attemptDisplay: {fileID: 0}
+  attemptDisplay: {fileID: 465807716}
 --- !u!4 &1622573507
 Transform:
   m_ObjectHideFlags: 0

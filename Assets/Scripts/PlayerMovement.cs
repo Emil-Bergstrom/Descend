@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody rb;
     public Transform cameraTransform; // Reference to the camera transform
     public float movementForce = 1000f;
-    public float maxFallSpeed = 60f; // Set the terminal velocity (max falling speed)
+    public float maxFallSpeed; // Set the terminal velocity (max falling speed)
 
     // Start is called before the first frame update
     void Start()
