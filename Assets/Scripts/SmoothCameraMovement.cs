@@ -32,10 +32,11 @@ public class SmoothCameraMovement : MonoBehaviour
 
         _yaw += horizontal;
         _pitch += vertical;
-        _pitch = Mathf.Clamp(_pitch, 1, 179);
+        _pitch = Mathf.Clamp(_pitch, -89f, 0); //Where you can look
 
+        Vector3 offset = new Vector3(0, 0, _offset.magnitude);
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0);
-        Vector3 desiredPosition = target.position + rotation * _offset;
+        Vector3 desiredPosition = target.position + rotation * offset;
 
         transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _currentVelocity, smoothTime);
         transform.LookAt(target);

@@ -254,7 +254,6 @@ GameObject:
   - component: {fileID: 214893724}
   - component: {fileID: 214893725}
   - component: {fileID: 214893726}
-  - component: {fileID: 214893727}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -392,6 +391,10 @@ MonoBehaviour:
   rb: {fileID: 214893724}
   cameraTransform: {fileID: 0}
   movementForce: 1000
+  maxFallSpeed: 50
+  fastFallMultiplier: 1.5
+  fallAccelerationRate: 100
+  fastFallForce: 500
 --- !u!114 &214893726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,20 +409,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 214893724}
   levelManager: {fileID: 482762300}
---- !u!114 &214893727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 214893719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68f66932b85a3a24dbf50a36ae559ff2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rb: {fileID: 214893724}
-  attemptCounter: {fileID: 1622573506}
 --- !u!1 &465807714
 GameObject:
   m_ObjectHideFlags: 0
@@ -1130,6 +1119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 214893723}
   smoothTime: 0
+  rotationSpeed: 3
 --- !u!1 &1105214140
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,7 +1634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7aefcec306156b243bfd7a1993a0a7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attemptDisplay: {fileID: 0}
+  attemptDisplay: {fileID: 465807716}
 --- !u!4 &1622573507
 Transform:
   m_ObjectHideFlags: 0

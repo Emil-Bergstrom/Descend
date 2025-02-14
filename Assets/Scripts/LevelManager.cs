@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private AttemptCounter attemptCounter;
-    private static Vector3 cameraSavedPosition = new Vector3(-22, 157, -7);
-    private static Quaternion cameraSavedRotation = Quaternion.Euler(73.674f, -77.075f, 13.059f);
+    private static Vector3 cameraSavedPosition = new Vector3(-28.52f, 378.86f, -7.01f);
+    private static Quaternion cameraSavedRotation = Quaternion.Euler(93.58f, -89.3f, 180f);
 
 
     void Update()
@@ -22,7 +22,7 @@ public class LevelManager : MonoBehaviour
     {
         Debug.Log("Restarting level...");
         attemptCounter.IncrementAttemptCounter();
-        Debug.Log(Quaternion.Euler(73.674f, -77.075f, 13.059f));
+        Debug.Log(Quaternion.Euler(93.58f, -89.3f, 180f));
       
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
