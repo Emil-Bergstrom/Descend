@@ -4,13 +4,18 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public Animator animator;
     public Rigidbody rb;
     public Transform cameraTransform; // Reference to the camera transform
     public float movementForce = 1000f;
+    bool isMoving = false;
+    bool isFalling = false;
+
 
     // Start is called before the first frame update
     void Start()
     {
+        animator = GetComponent<Animator>();
         if (cameraTransform == null)
         {
             cameraTransform = Camera.main.transform; // Automatically assign the main camera if not set
@@ -31,22 +36,42 @@ public class PlayerMovement : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
+        //Check if Player is falling
+        if(rb.velocity.y < -0.1f){
+            isFalling = true;
+        }
+        else
+        {
+            isFalling = false;
+        }
         // Movement input
         if (Input.GetKey("w"))
         {
             rb.AddForce(forward * movementForce * Time.deltaTime);
+            isMoving = true;
         }
-        if (Input.GetKey("s"))
+        else if (Input.GetKey("s"))
         {
             rb.AddForce(-forward * movementForce * Time.deltaTime);
+            isMoving = true;
         }
-        if (Input.GetKey("a"))
+        else if (Input.GetKey("a"))
         {
             rb.AddForce(-right * movementForce * Time.deltaTime);
+            isMoving = true;
         }
-        if (Input.GetKey("d"))
+        else if (Input.GetKey("d"))
         {
             rb.AddForce(right * movementForce * Time.deltaTime);
+            isMoving = true;
         }
+        else
+        {
+            isMoving = false;
+        }
+        animator.SetBool("IsRunning", isMoving);
+        animator.SetBool("IsFalling", isFalling);
+
+
     }
 }
