@@ -9,8 +9,6 @@ public class PlayerMovement : MonoBehaviour
     public Transform cameraTransform; // Reference to the camera transform
     public float movementForce = 1000f;
     bool isMoving = false;
-    bool isFalling = false;
-
 
     // Start is called before the first frame update
     void Start()
@@ -36,14 +34,7 @@ public class PlayerMovement : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
-        //Check if Player is falling
-        if(rb.velocity.y < -0.1f){
-            isFalling = true;
-        }
-        else
-        {
-            isFalling = false;
-        }
+  
         // Movement input
         if (Input.GetKey("w"))
         {
@@ -70,8 +61,5 @@ public class PlayerMovement : MonoBehaviour
             isMoving = false;
         }
         animator.SetBool("IsRunning", isMoving);
-        animator.SetBool("IsFalling", isFalling);
-
-
     }
 }
