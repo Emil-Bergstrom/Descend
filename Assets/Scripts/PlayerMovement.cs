@@ -8,7 +8,6 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody rb;
     public Transform cameraTransform; // Reference to the camera transform
     public float movementForce = 1000f;
-    bool isMoving = false;
     int movingDirection; // Direction that character is moving(0 = standing still 1 = forward, 2 = right, 3 = left, 4 = backwards)
 
     // Start is called before the first frame update

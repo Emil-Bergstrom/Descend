@@ -4192,6 +4192,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicMotions_DummyModel_M
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
       propertyPath: m_Controller
       value: 
