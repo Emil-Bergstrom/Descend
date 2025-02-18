@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Linq;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -31,7 +33,7 @@ public class CylinderWallPlacer : MonoBehaviour
 #if UNITY_EDITOR
             Undo.DestroyObjectImmediate(child.gameObject);
 #else
-            DestroyImmediate(child.gameObject);
+        DestroyImmediate(child.gameObject);
 #endif
         }
 
@@ -54,15 +56,26 @@ public class CylinderWallPlacer : MonoBehaviour
                 // Rotate toward the center and set Z rotation to 90 degrees
                 Quaternion rotation = Quaternion.Euler(0, -angle, 90); // Z-rotation set to 90
 
-                // Pick a random ground prefab
-                GameObject prefab = groundPrefabs[Random.Range(0, groundPrefabs.Length)];
+                GameObject prefab;
+
+                // Check if the current height level is a multiple of four
+                if (h % 4 == 0)
+                {
+                    // Use "Road_Lane_01" prefab exclusively for this level
+                    prefab = groundPrefabs.FirstOrDefault(p => p.name == "Road Lane_01");
+                }
+                else
+                {
+                    // Pick a random ground prefab excluding "Road_Lane_01"
+                    prefab = groundPrefabs.Where(p => p.name != "Road Lane_01").OrderBy(p => Random.value).FirstOrDefault();
+                }
 
                 // Instantiate prefab in the Editor
 #if UNITY_EDITOR
                 GameObject newPiece = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
                 Undo.RegisterCreatedObjectUndo(newPiece, "Create Cylinder Piece");
 #else
-                GameObject newPiece = Instantiate(prefab);
+            GameObject newPiece = Instantiate(prefab);
 #endif
                 // Set the tag of the instantiated prefab to "Obstacle"
                 newPiece.tag = "Obstacle";  // Tagging the prefab as "Obstacle"
