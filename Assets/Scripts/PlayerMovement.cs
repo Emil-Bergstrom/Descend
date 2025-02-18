@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public float fastFallMultiplier; // Multiplier for fast fall speed
     public float fallAccelerationRate; // Rate for both acceleration and deceleration
     public float fastFallForce; // New variable for fast fall acceleration
+    public float fastFallMovementMultiplier; // Variable for movement restriction during fast fall
 
     private bool isFastFalling = false;
     private float currentMaxFallSpeed;
@@ -43,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
         right.Normalize();
 
         // Update movement multiplier based on fast falling state
-        movementMultiplier = isFastFalling ? 0.2f : 1f;
+        movementMultiplier = isFastFalling ? fastFallMovementMultiplier : 1f;
 
         // Movement input with multiplier
         if (Input.GetKey("up") || Input.GetKey("w"))
