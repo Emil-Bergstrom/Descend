@@ -9,10 +9,12 @@ public class PlayerMovement : MonoBehaviour
     public Transform cameraTransform; // Reference to the camera transform
     public float movementForce = 1000f;
     bool isMoving = false;
+    int movingDirection; // Direction that character is moving(0 = standing still 1 = forward, 2 = right, 3 = left, 4 = backwards)
 
     // Start is called before the first frame update
     void Start()
     {
+        movingDirection = 0;
         animator = GetComponent<Animator>();
         if (cameraTransform == null)
         {
@@ -39,27 +41,27 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKey("w"))
         {
             rb.AddForce(forward * movementForce * Time.deltaTime);
-            isMoving = true;
+            movingDirection = 1;
         }
         else if (Input.GetKey("s"))
         {
             rb.AddForce(-forward * movementForce * Time.deltaTime);
-            isMoving = true;
+            movingDirection = 4;
         }
         else if (Input.GetKey("a"))
         {
             rb.AddForce(-right * movementForce * Time.deltaTime);
-            isMoving = true;
+            movingDirection = 3;
         }
         else if (Input.GetKey("d"))
         {
             rb.AddForce(right * movementForce * Time.deltaTime);
-            isMoving = true;
+            movingDirection = 2;
         }
         else
         {
-            isMoving = false;
+            movingDirection = 0;
         }
-        animator.SetBool("IsRunning", isMoving);
+        animator.SetInteger("MovingDirection", movingDirection);
     }
 }
