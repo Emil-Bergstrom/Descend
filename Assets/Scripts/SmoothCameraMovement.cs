@@ -40,5 +40,8 @@ public class SmoothCameraMovement : MonoBehaviour
 
         transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _currentVelocity, smoothTime);
         transform.LookAt(target);
+
+        Vector3 forwardDirection = new Vector3(transform.forward.x, 0, transform.forward.z).normalized;
+        target.rotation = Quaternion.LookRotation(forwardDirection);
     }
 }
