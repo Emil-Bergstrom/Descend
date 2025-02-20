@@ -18,6 +18,8 @@ public class SmoothCameraMovement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         _offset = transform.position - target.position;
         _yaw = transform.eulerAngles.y;
         _pitch = transform.eulerAngles.x;

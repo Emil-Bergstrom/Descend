@@ -118,6 +118,6 @@ public class PlayerMovement : MonoBehaviour
 
 
         // Print current velocity
-        Debug.Log($"Velocity: {rb.velocity}, Max Fall Speed: {currentMaxFallSpeed}");
+        //Debug.Log($"Velocity: {rb.velocity}, Max Fall Speed: {currentMaxFallSpeed}");
     }
 }

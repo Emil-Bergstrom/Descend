@@ -9,7 +9,6 @@ public class LevelManager : MonoBehaviour
     private static Vector3 cameraSavedPosition = new Vector3(-28.52f, 378.86f, -7.01f);
     private static Quaternion cameraSavedRotation = Quaternion.Euler(93.58f, -89.3f, 180f);
 
-
     void Update()
     {
         if (Input.GetKey("r"))
