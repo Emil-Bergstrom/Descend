@@ -11,10 +11,12 @@ public class GamePanels : MonoBehaviour
 
     public static bool isPaused = false;
     private GameObject activePanel;
+    private int nextSceneLoad;
 
     // Start is called before the first frame update
     void Start()
     {
+        nextSceneLoad = SceneManager.GetActiveScene().buildIndex + 1;
         LevelManager = FindObjectOfType<LevelManager>();
 
         PlayerCollision.OnLevelComplete += CompletedLevel; //Subscribe to LevelCompleted
@@ -23,17 +25,21 @@ public class GamePanels : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (activePanel != completedPanel)
         {
-            if (pausePanel.activeSelf) 
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                Resume();
-            }
-            else
-            {
-                Pause();
+                if (pausePanel.activeSelf)
+                {
+                    Resume();
+                }
+                else
+                {
+                    Pause();
+                }
             }
         }
+
     }
 
     public void Pause()
@@ -44,6 +50,7 @@ public class GamePanels : MonoBehaviour
 
     public void CompletedLevel()
     {
+        PlayerPrefs.SetInt("levelAt", nextSceneLoad);
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();
         showPanel();
@@ -98,10 +105,7 @@ public class GamePanels : MonoBehaviour
 
     public void NextLevel() 
     {
-        int nextSceneLoad = SceneManager.GetActiveScene().buildIndex + 1;
-
-        PlayerPrefs.SetInt("levelAt", nextSceneLoad);
-        SceneManager.LoadScene(nextSceneLoad);
+        GameManager.LoadScene(nextSceneLoad);
     }
 
     private void OnDisable()
