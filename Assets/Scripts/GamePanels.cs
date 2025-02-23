@@ -5,8 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class GamePanels : MonoBehaviour
 {
-    [SerializeField] GameObject pausePanel;
-    [SerializeField] GameObject completedPanel;
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject completedPanel;
+    [SerializeField] private TMPro.TextMeshProUGUI attemptText;
     private LevelManager LevelManager;
 
     public static bool isPaused = false;
@@ -51,6 +52,7 @@ public class GamePanels : MonoBehaviour
     public void CompletedLevel()
     {
         PlayerPrefs.SetInt("levelAt", nextSceneLoad);
+        attemptText.text = "With " + LevelManager.GetAttempts().ToString() + " attempts";
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();
         showPanel();
@@ -106,6 +108,14 @@ public class GamePanels : MonoBehaviour
     public void NextLevel() 
     {
         GameManager.LoadScene(nextSceneLoad);
+    }
+
+    public void MainMenu()
+    {
+        Resume();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        SceneManager.LoadScene("Main Menu");
     }
 
     private void OnDisable()

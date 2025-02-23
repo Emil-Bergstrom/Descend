@@ -4,62 +4,40 @@ using UnityEngine;
 
 public class ThirdPersonCamera : MonoBehaviour
 {
+    [SerializeField] private float rotationSpeed;
     [SerializeField] private Transform target;
+    [SerializeField] private Transform cameraFollow;
+
+    private float _yaw;
+    private float _pitch;
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        _yaw = cameraFollow.transform.eulerAngles.y;
+        _pitch = cameraFollow.transform.eulerAngles.x;
     }
 
     private void LateUpdate()
     {
-        Vector3 cameraForward = transform.forward;
-        cameraForward.y = 0;
-        cameraForward.Normalize();
-
-        target.rotation = Quaternion.Slerp(target.rotation, Quaternion.LookRotation(cameraForward), Time.deltaTime * 10f);
-    }
-
-}
-
-
-
-
-
-
-
-
-
-    /*[Header("References")]
-    public Transform orientation;
-    public Transform player;
-    public Transform playerObject;
-    public Rigidbody rigidbody;
-
-    public float rotationSpeed;
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
-    // Update is called once per frame
-    private void Update()
-    {
-        // Orientation
-        Vector3 viewDirection = player.position - new Vector3(transform.position.x, player.position.y, transform.position.z);
-        orientation.forward = viewDirection.normalized;
-
-        // Rotation
-        float horizontalInput = Input.GetAxis("Horizontal");
-        float verticalInput = Input.GetAxis("Vertical");
-        Vector3 inputDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
-
-        if (inputDirection != Vector3.zero)
+        if (GamePanels.isPaused)
         {
-            playerObject.forward = Vector3.Slerp(playerObject.forward, inputDirection.normalized, Time.deltaTime * rotationSpeed);
+            return;
         }
-    }*/
+
+        float horizontal = Input.GetAxis("Mouse X") * rotationSpeed;
+        float vertical = Input.GetAxis("Mouse Y") * rotationSpeed;
+        Debug.Log("Horizontal: " + horizontal + " Vertical: " + vertical);
+        _yaw += horizontal;
+        _pitch -= vertical;
+        _pitch = Mathf.Clamp(_pitch, 0, 75f); //Where you can look
+ 
+        cameraFollow.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0);
+
+        // Set players rotation the same as cameras rotation
+        Vector3 forwardDirection = new Vector3(cameraFollow.transform.forward.x, 0, cameraFollow.transform.forward.z).normalized;
+        target.rotation = Quaternion.LookRotation(forwardDirection);
+    }
+}

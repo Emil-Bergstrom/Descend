@@ -16,8 +16,8 @@ public class SmoothCameraMovement : MonoBehaviour
     private float _yaw;
     private float _pitch;
 
-    private static Vector3 cameraSavedPosition = new Vector3(-26.3f, 374.5f, -7.8f);
-    private static Quaternion cameraSavedRotation = Quaternion.Euler(93.6f, 89.3f, 180f);
+    private static Vector3 cameraSavedPosition = new Vector3(-34.76f, 245.77f, 3.62f);
+    private static Quaternion cameraSavedRotation = Quaternion.Euler(73.674f, -77.075f, 13.059f);
 
     // Start is called before the first frame update
     void Start()
