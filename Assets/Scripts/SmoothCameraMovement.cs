@@ -22,7 +22,7 @@ public class SmoothCameraMovement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        //SceneManager.sceneLoaded += OnSceneLoaded;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -45,10 +45,9 @@ public class SmoothCameraMovement : MonoBehaviour
         Vector3 offset = new Vector3(0, 0, _offset.magnitude);
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0);
         Vector3 desiredPosition = target.position + rotation * offset;
-        Debug.Log("Before " + transform.position);
         transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _currentVelocity, smoothTime);
         transform.LookAt(target);
-        Debug.Log("After " + transform.position);
+
         Vector3 forwardDirection = new Vector3(transform.forward.x, 0, transform.forward.z).normalized;
         target.rotation = Quaternion.LookRotation(forwardDirection);
     }
