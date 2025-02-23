@@ -24,6 +24,25 @@ public class PlayerCollision : MonoBehaviour
         animator.SetBool("IsFalling", false);
     }
 
+    void FixedUpdate()
+    {
+        //Handles the collision of the falling states
+        if (!isInStartArea)
+        {
+            if (Input.GetKey(KeyCode.Space))
+            {
+                runCollider.enabled = true; // enables the fastfalling collider that has the same shape as the runcollider
+                fallCollider.enabled = false; 
+            }
+            else
+            {
+                runCollider.enabled = false; 
+                fallCollider.enabled = true;
+            }
+        }
+
+    }
+
     // Restart the game when the player collides with an obstacle
     void OnCollisionEnter(Collision collisionInfo)
     {
@@ -40,10 +59,10 @@ public class PlayerCollision : MonoBehaviour
         // Check if the character entered the StartAndEnd area
         if (other.CompareTag("StartAndEnd") && !isInStartArea && canEnterArea)
         {
-            fallCollider.enabled = false;  // Disable fall collider
-            runCollider.enabled = true;    // Enable run collider
+            fallCollider.enabled = false;  
+            runCollider.enabled = true;    
             Debug.Log("Entered Start Area");
-            isInStartArea = true;          // Set flag to true when the character enters
+            isInStartArea = true;          
             animator.SetBool("IsFalling", false);
         }
     }
@@ -72,3 +91,5 @@ public class PlayerCollision : MonoBehaviour
     }
 
 }
+
+

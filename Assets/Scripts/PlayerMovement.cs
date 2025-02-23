@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public float fastFallForce; // New variable for fast fall acceleration
 
     private bool isFastFalling = false;
+    private bool isInFastFallingAnimation = false;
     private float currentMaxFallSpeed;
     private float targetMaxFallSpeed;
     private float movementMultiplier = 1f;
@@ -94,9 +95,11 @@ public class PlayerMovement : MonoBehaviour
             targetMaxFallSpeed = maxFallSpeed * fastFallMultiplier;
             // Add downward force when fast falling
             rb.AddForce(Vector3.down * fastFallForce * Time.fixedDeltaTime);
+            isInFastFallingAnimation = true;
         }
         else
         {
+            isInFastFallingAnimation = false;
             targetMaxFallSpeed = maxFallSpeed;
             if (currentMaxFallSpeed <= maxFallSpeed)
             {
@@ -113,8 +116,9 @@ public class PlayerMovement : MonoBehaviour
             rb.velocity = new Vector3(rb.velocity.x, -currentMaxFallSpeed, rb.velocity.z);
         }
 
-        //Update moving direction for the animation
+        //Update animation parameters for the animation
         animator.SetInteger("MovingDirection", movingDirection);
+        animator.SetBool("IsFastFalling", isInFastFallingAnimation);
 
 
         // Print current velocity
