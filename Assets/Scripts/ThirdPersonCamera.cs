@@ -5,7 +5,7 @@ using UnityEngine;
 public class ThirdPersonCamera : MonoBehaviour
 {
     [SerializeField] private float rotationSpeed;
-    [SerializeField] private Transform target;
+    [SerializeField] private Transform player;
     [SerializeField] private Transform cameraFollow;
 
     private float _yaw;
@@ -38,6 +38,6 @@ public class ThirdPersonCamera : MonoBehaviour
 
         // Set players rotation the same as cameras rotation
         Vector3 forwardDirection = new Vector3(cameraFollow.transform.forward.x, 0, cameraFollow.transform.forward.z).normalized;
-        target.rotation = Quaternion.LookRotation(forwardDirection);
+        player.rotation = Quaternion.LookRotation(forwardDirection);
     }
 }
