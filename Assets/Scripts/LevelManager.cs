@@ -19,12 +19,17 @@ public class LevelManager : MonoBehaviour
     {
         Debug.Log("Restarting level...");
         attemptCounter.IncrementAttemptCounter();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
 
+        GameManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
     public void OnLevelComplete()
     {
         int attempts = attemptCounter.GetAttempts();
         Debug.Log("Level complete! Attempts: " + attempts);
+    }
+
+    public int GetAttempts()
+    {
+        return attemptCounter.GetAttempts();
     }
 }
