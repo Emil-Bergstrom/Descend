@@ -60462,15 +60462,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1279437348525638701, guid: e2e682b966e3f644392ffbfab511e0e2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.593828
+      value: -5.6
       objectReference: {fileID: 0}
     - target: {fileID: 1279437348525638701, guid: e2e682b966e3f644392ffbfab511e0e2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -34.381393
+      value: -33.95
       objectReference: {fileID: 0}
     - target: {fileID: 1279437348525638701, guid: e2e682b966e3f644392ffbfab511e0e2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.4943495
+      value: -8.48
       objectReference: {fileID: 0}
     - target: {fileID: 1279437348525638701, guid: e2e682b966e3f644392ffbfab511e0e2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -151060,6 +151060,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 294311522}
     - target: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1171802403}
+    - target: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: target
       value: 
       objectReference: {fileID: 1171802403}
@@ -151124,6 +151128,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4931498713102910621, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5845008909843130765, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.7
