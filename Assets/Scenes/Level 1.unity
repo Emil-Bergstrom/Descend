@@ -151075,6 +151075,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -78.28168
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 181.96964
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5992024
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.37544152
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.59920263
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.37544167
+      objectReference: {fileID: 0}
     - target: {fileID: 8360572123933743784, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 49.90178

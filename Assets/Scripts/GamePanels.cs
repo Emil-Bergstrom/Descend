@@ -52,7 +52,7 @@ public class GamePanels : MonoBehaviour
     public void CompletedLevel()
     {
         PlayerPrefs.SetInt("levelAt", nextSceneLoad);
-        attemptText.text = "With " + LevelManager.GetAttempts().ToString() + " attempts";
+        attemptText.text = LevelManager.GetAttempts().ToString() + " attempts";
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();
         showPanel();

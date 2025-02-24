@@ -40,6 +40,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66062
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66062
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66062
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0e1e29b35a3700748811d120b13ed8d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.7
       objectReference: {fileID: 0}
@@ -216,8 +228,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.47271955, y: 1.2914276, z: 0.5151899}
-  m_Center: {x: 0.0028647482, y: 0.6444626, z: 0.0526582}
+  m_Size: {x: 0.47271958, y: 1.8183458, z: 0.5151899}
+  m_Center: {x: 0.002864744, y: 0.9079216, z: 0.0526582}
 --- !u!65 &1385741162929518738
 BoxCollider:
   m_ObjectHideFlags: 0
