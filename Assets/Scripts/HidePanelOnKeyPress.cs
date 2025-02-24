@@ -17,6 +17,11 @@ public class HidePanelOnKeyPress : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GamePanels.isPaused)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.H))
         {
             // Toggle panel visibility
