@@ -29,7 +29,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
         float horizontal = Input.GetAxis("Mouse X") * rotationSpeed;
         float vertical = Input.GetAxis("Mouse Y") * rotationSpeed;
-        Debug.Log("Horizontal: " + horizontal + " Vertical: " + vertical);
+        //Debug.Log("Horizontal: " + horizontal + " Vertical: " + vertical);
         _yaw += horizontal;
         _pitch -= vertical;
         _pitch = Mathf.Clamp(_pitch, 0, 75f); //Where you can look
