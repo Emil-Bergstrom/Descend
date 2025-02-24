@@ -6,7 +6,8 @@ public class DecreaseTrigger : MonoBehaviour
     {
         if (other.CompareTag("Player")) // Ensure the player has the "Player" tag
         {
-            Rigidbody playerRb = other.GetComponent<Rigidbody>();
+            // Get the Rigidbody component from the parent GameObject
+            Rigidbody playerRb = other.GetComponentInParent<Rigidbody>();
             if (playerRb != null)
             {
                 // Reduce only if falling

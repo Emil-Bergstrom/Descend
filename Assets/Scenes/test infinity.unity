@@ -121125,6 +121125,10 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5533431433609263734, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 5845008909843130765, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.7
@@ -121172,11 +121176,15 @@ PrefabInstance:
     - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: fallCollider
       value: 
-      objectReference: {fileID: 1672176584069314581}
+      objectReference: {fileID: 0}
     - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: levelManager
       value: 
       objectReference: {fileID: 482762300}
+    - target: {fileID: 8331614740197297856, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4018648103688973782, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
     m_RemovedGameObjects: []
@@ -121217,11 +121225,6 @@ MonoBehaviour:
   animator: {fileID: 1672176584069314577}
   cameraTransform: {fileID: 0}
   movementForce: 1000
---- !u!65 &1672176584069314581 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 6667573456772035290, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
-  m_PrefabInstance: {fileID: 1672176584069314576}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5488069645886656554
 PrefabInstance:
   m_ObjectHideFlags: 0
