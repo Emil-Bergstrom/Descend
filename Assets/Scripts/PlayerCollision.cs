@@ -1,9 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 
 public class PlayerCollision : MonoBehaviour
 {
+    public static event Action OnLevelComplete;
+
+
     public Rigidbody rb;
     [SerializeField] private LevelManager levelManager;
 
@@ -50,6 +54,10 @@ public class PlayerCollision : MonoBehaviour
         if (collisionInfo.collider.tag == "Obstacle")
         {
             levelManager.RestartLevel();
+        }
+        else if (collisionInfo.collider.tag == "Finish")
+        {
+            OnLevelComplete?.Invoke();
         }
 
     }
