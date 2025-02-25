@@ -51,7 +51,13 @@ public class GamePanels : MonoBehaviour
 
     public void CompletedLevel()
     {
-        PlayerPrefs.SetInt("levelAt", nextSceneLoad);
+        //Get current levelAt
+        int levelAt = PlayerPrefs.GetInt("levelAt");
+        //If the current level is greater than the levelAt, set the levelAt to the current level
+        if (levelAt < nextSceneLoad){
+            PlayerPrefs.SetInt("levelAt", nextSceneLoad);
+        }
+        
         attemptText.text = LevelManager.GetAttempts().ToString() + " attempts";
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();

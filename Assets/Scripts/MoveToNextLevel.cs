@@ -17,7 +17,12 @@ public class MoveToNextLevel : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            PlayerPrefs.SetInt("levelAt", nextSceneLoad);
+            //Get current levelAt
+            int levelAt = PlayerPrefs.GetInt("levelAt");
+            //If the current level is greater than the levelAt, set the levelAt to the current level
+            if (levelAt < nextSceneLoad){
+                PlayerPrefs.SetInt("levelAt", nextSceneLoad);
+            }
             SceneManager.LoadScene(nextSceneLoad);
         }
     }
