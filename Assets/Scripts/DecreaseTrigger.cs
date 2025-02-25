@@ -13,7 +13,7 @@ public class DecreaseTrigger : MonoBehaviour
                 // Reduce only if falling
                 if (playerRb.velocity.y < 0)
                 {
-                    playerRb.velocity = new Vector3(playerRb.velocity.x, playerRb.velocity.y * 0.6f, playerRb.velocity.z);
+                    playerRb.velocity = new Vector3(playerRb.velocity.x, playerRb.velocity.y * 0.4f, playerRb.velocity.z);
                 }
 
                 // Disable trigger to ensure it only happens once per fall
