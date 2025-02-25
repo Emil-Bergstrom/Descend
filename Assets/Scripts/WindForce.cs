@@ -7,7 +7,7 @@ public class WindForce : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        Rigidbody rb = other.GetComponent<Rigidbody>();
+        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
         if (rb != null)
         {
             rb.AddForce(windDirection.normalized * windStrength, ForceMode.Acceleration);
