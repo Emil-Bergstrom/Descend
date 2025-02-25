@@ -2597,6 +2597,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+--- !u!114 &114302379 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4758257544345770069, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 114302378}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &119854601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45007,7 +45018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7aefcec306156b243bfd7a1993a0a7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attemptDisplay: {fileID: 0}
+  attemptDisplay: {fileID: 114302379}
 --- !u!4 &1622573507
 Transform:
   m_ObjectHideFlags: 0

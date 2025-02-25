@@ -10,7 +10,8 @@ public class WindForce : MonoBehaviour
         Rigidbody rb = other.GetComponentInParent<Rigidbody>();
         if (rb != null)
         {
-            rb.AddForce(windDirection.normalized * windStrength, ForceMode.Acceleration);
+            //Temporary fix to decrease the force of the wind
+            rb.AddForce(windDirection.normalized * (windStrength*0.15f), ForceMode.Acceleration);
         }
     }
 }
