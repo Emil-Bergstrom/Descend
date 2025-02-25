@@ -113,6 +113,7 @@ public class GamePanels : MonoBehaviour
 
     public void NextLevel() 
     {
+        Resume(); // Ensure the game is resumed and the panel is closed
         GameManager.LoadScene(nextSceneLoad);
     }
 
