@@ -32,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraTransform = Camera.main.transform; // Automatically assign the main camera if not set
         }
+        //maxFallSpeed = maxFallSpeed/2;
         currentMaxFallSpeed = maxFallSpeed;
         targetMaxFallSpeed = maxFallSpeed;
     }
