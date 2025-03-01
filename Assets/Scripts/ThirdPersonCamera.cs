@@ -32,7 +32,7 @@ public class ThirdPersonCamera : MonoBehaviour
      
         _yaw += horizontal;
         _pitch -= vertical;
-        _pitch = Mathf.Clamp(_pitch, 0, 75f); //Where you can look
+        _pitch = Mathf.Clamp(_pitch, 0, 60f); //Where you can look
  
         cameraFollow.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0);
 

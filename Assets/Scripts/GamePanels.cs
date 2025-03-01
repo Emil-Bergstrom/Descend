@@ -8,6 +8,9 @@ public class GamePanels : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject completedPanel;
     [SerializeField] private TMPro.TextMeshProUGUI attemptText;
+    [SerializeField] private TMPro.TextMeshProUGUI attemptTextToHide;
+    [SerializeField] private TMPro.TextMeshProUGUI countTextToHide;
+
     private LevelManager LevelManager;
 
     public static bool isPaused = false;
@@ -57,7 +60,9 @@ public class GamePanels : MonoBehaviour
         if (levelAt < nextSceneLoad){
             PlayerPrefs.SetInt("levelAt", nextSceneLoad);
         }
-        
+        countTextToHide.enabled = false;
+        attemptTextToHide.enabled = false;
+
         attemptText.text = LevelManager.GetAttempts().ToString() + " attempts";
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();
