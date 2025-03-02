@@ -8,9 +8,7 @@ public class GamePanels : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject completedPanel;
     [SerializeField] private TMPro.TextMeshProUGUI attemptText;
-    [SerializeField] private TMPro.TextMeshProUGUI attemptTextToHide;
-    [SerializeField] private TMPro.TextMeshProUGUI countTextToHide;
-
+    [SerializeField] private GameObject defaultUI; // Reference to the default UI GameObject
     private LevelManager LevelManager;
 
     public static bool isPaused = false;
@@ -50,6 +48,12 @@ public class GamePanels : MonoBehaviour
     {
         activePanel = pausePanel;
         showPanel();
+
+        // Hide the default UI
+        if (defaultUI != null)
+        {
+            defaultUI.SetActive(false);
+        }
     }
 
     public void CompletedLevel()
@@ -60,13 +64,17 @@ public class GamePanels : MonoBehaviour
         if (levelAt < nextSceneLoad){
             PlayerPrefs.SetInt("levelAt", nextSceneLoad);
         }
-        countTextToHide.enabled = false;
-        attemptTextToHide.enabled = false;
-
-        attemptText.text = LevelManager.GetAttempts().ToString() + " attempts";
+        
+        attemptText.text = "ATTEMPTS: " + LevelManager.GetAttempts().ToString();
         activePanel = completedPanel;
         LevelManager.OnLevelComplete();
         showPanel();
+
+        // Hide the default UI
+        if (defaultUI != null)
+        {
+            defaultUI.SetActive(false);
+        }
     }
 
     private void showPanel() 
@@ -92,6 +100,12 @@ public class GamePanels : MonoBehaviour
 
         Time.timeScale = 1f;
         isPaused = false;
+
+        // Show the default UI when resuming
+        if (defaultUI != null)
+        {
+            defaultUI.SetActive(true);
+        }
     }
 
     public void Restart()

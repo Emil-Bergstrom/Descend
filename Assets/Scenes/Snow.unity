@@ -4304,6 +4304,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6160411702702765473, guid: 74728e258b1c55d4ba6bb1338b3e36ce, type: 3}
   m_PrefabInstance: {fileID: 211528528}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &213458463 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8184927865889817375, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 657375958579372704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &214883445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13810,6 +13821,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2546228292092996100, guid: 03e7f6e9666effd47a0503452842ef35, type: 3}
   m_PrefabInstance: {fileID: 1220080116}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &755379148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 755379150}
+  - component: {fileID: 755379149}
+  m_Layer: 0
+  m_Name: LevelTimer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &755379149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755379148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac631178a03eb1d40b87523e0473cf1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bestTimeText: {fileID: 931777680}
+  currentTimeText: {fileID: 850075312}
+  attemptTimeText: {fileID: 213458463}
+--- !u!4 &755379150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755379148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22, y: 157, z: -7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &763137512
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15670,6 +15728,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6160411702702765473, guid: 74728e258b1c55d4ba6bb1338b3e36ce, type: 3}
   m_PrefabInstance: {fileID: 849041327}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &850075312 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2336398498559283165, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 657375958579372704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &852692037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17906,6 +17975,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6160411702702765473, guid: 74728e258b1c55d4ba6bb1338b3e36ce, type: 3}
   m_PrefabInstance: {fileID: 927508312}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &931777680 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8789697925530375111, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 657375958579372704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &938769841
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42366,6 +42446,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: levelTimer
+      value: 
+      objectReference: {fileID: 755379149}
+    - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: levelManager
       value: 
       objectReference: {fileID: 482762300}
@@ -42387,3 +42471,4 @@ SceneRoots:
   - {fileID: 482762301}
   - {fileID: 1672176584069314576}
   - {fileID: 1222599347667131022}
+  - {fileID: 755379150}
