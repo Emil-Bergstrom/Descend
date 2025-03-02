@@ -48,6 +48,9 @@ public class LevelSelectionMenu : MonoBehaviour
                 preview.transform.localPosition = Vector3.zero;
                 preview.transform.localScale = Vector3.one * 1.0f; // Adjust as needed
 
+                // Store the original scale in a dictionary
+                originalScales[preview] = preview.transform.localScale;
+
                 // Add EventTrigger for hover effects
                 AddEventTrigger(levelButton, preview);
             }
@@ -60,6 +63,8 @@ public class LevelSelectionMenu : MonoBehaviour
             levelButton.onClick.AddListener(() => GameManager.LoadScene(levelIndex));
         }
     }
+
+    private Dictionary<GameObject, Vector3> originalScales = new Dictionary<GameObject, Vector3>();
 
     void AddEventTrigger(Button button, GameObject preview)
     {
@@ -80,7 +85,8 @@ public class LevelSelectionMenu : MonoBehaviour
     {
         if (button.interactable)
         {
-            preview.transform.localScale *= 1.2f; // Scale up by 20%
+            Vector3 originalScale = originalScales[preview];
+            LeanTween.scale(preview, originalScale * 1.2f, 0.2f).setEase(LeanTweenType.easeOutQuad); // Scale up by 20% over 0.2 seconds
         }
     }
 
@@ -88,9 +94,11 @@ public class LevelSelectionMenu : MonoBehaviour
     {
         if (button.interactable)
         {
-            preview.transform.localScale /= 1.2f; // Scale back to original size
+            Vector3 originalScale = originalScales[preview];
+            LeanTween.scale(preview, originalScale, 0.2f).setEase(LeanTweenType.easeOutQuad); // Scale back to original size over 0.2 seconds
         }
     }
 }
+
 
 
