@@ -24,6 +24,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Forest.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/MaybeEasyForest.unity
-    guid: 569aa08e0e9129141b6d568ca1c90477
+    path: Assets/Scenes/Tropical.unity
+    guid: 643067e496c109d49a26698257f1f1ee
   m_configObjects: {}
