@@ -2,34 +2,28 @@ using UnityEngine;
 using System.Collections;
 using System;
 
-
 public class PlayerCollision : MonoBehaviour
 {
     public static event Action OnLevelComplete;
 
-
     public Rigidbody rb;
     [SerializeField] private LevelManager levelManager;
+    [SerializeField] private LevelTimer levelTimer; // Reference to the LevelTimer script
 
     public Animator animator;
 
     private bool isInStartArea = false;  // Flag to track if the character is in the start area
     private bool canEnterArea = true;    // Flag to control when the area can be entered again
 
-
     private void Start()
     {
         animator = GetComponent<Animator>();
-
         animator.SetBool("IsFalling", false);
     }
-
-    
 
     // Restart the game when the player collides with an obstacle
     void OnCollisionEnter(Collision collisionInfo)
     {
-
         if (collisionInfo.collider.tag == "Obstacle")
         {
             levelManager.RestartLevel();
@@ -37,17 +31,17 @@ public class PlayerCollision : MonoBehaviour
         else if (collisionInfo.collider.tag == "Finish")
         {
             OnLevelComplete?.Invoke();
+            levelTimer.StopTimerAndSaveBestTime();
         }
-
     }
 
     private void OnTriggerEnter(Collider other)
     {
         // Check if the character entered the StartAndEnd area
         if (other.CompareTag("StartAndEnd") && !isInStartArea && canEnterArea)
-        { 
+        {
             Debug.Log("Entered Start Area");
-            isInStartArea = true;          
+            isInStartArea = true;
             animator.SetBool("IsFalling", false);
         }
     }
@@ -59,10 +53,10 @@ public class PlayerCollision : MonoBehaviour
         {
             Debug.Log("Exited Start Area");
             animator.SetBool("IsFalling", true);
-            isInStartArea = false;         // Set flag to false when the character exits
+            isInStartArea = false; // Set flag to false when the character exits
 
+            levelTimer.StartTimer();
             StartCoroutine(DelayReentry());
-
         }
     }
 
@@ -70,9 +64,6 @@ public class PlayerCollision : MonoBehaviour
     {
         canEnterArea = false; // Prevent re-entry
         yield return new WaitForSeconds(3.0f); // Delay (adjust as needed)
-        canEnterArea = true;  // Allow re-entry again
+        canEnterArea = true; // Allow re-entry again
     }
-
 }
-
-

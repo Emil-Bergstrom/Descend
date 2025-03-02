@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Linq;
 
-
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -27,13 +26,20 @@ public class CylinderWallPlacer : MonoBehaviour
 
     void GenerateCylinderWall()
     {
+        // Check if groundPrefabs array is populated
+        if (groundPrefabs == null || groundPrefabs.Length == 0)
+        {
+            Debug.LogError("Ground prefabs array is not populated.");
+            return;
+        }
+
         // Remove existing pieces before generating a new one
         foreach (Transform child in transform)
         {
 #if UNITY_EDITOR
             Undo.DestroyObjectImmediate(child.gameObject);
 #else
-        DestroyImmediate(child.gameObject);
+            DestroyImmediate(child.gameObject);
 #endif
         }
 
@@ -56,7 +62,7 @@ public class CylinderWallPlacer : MonoBehaviour
                 // Rotate toward the center and set Z rotation to 90 degrees
                 Quaternion rotation = Quaternion.Euler(0, -angle, 90); // Z-rotation set to 90
 
-                GameObject prefab;
+                GameObject prefab = null;
 
                 // Check if the current height level is a multiple of four
                 if (h % 4 == 0)
@@ -70,12 +76,23 @@ public class CylinderWallPlacer : MonoBehaviour
                     prefab = groundPrefabs.Where(p => p.name != "Road Lane_01").OrderBy(p => Random.value).FirstOrDefault();
                 }
 
+                if (prefab == null)
+                {
+                    Debug.LogError("Prefab not found for the specified criteria.");
+                    continue;
+                }
+
                 // Instantiate prefab in the Editor
 #if UNITY_EDITOR
                 GameObject newPiece = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                if (newPiece == null)
+                {
+                    Debug.LogError("Failed to instantiate prefab.");
+                    continue;
+                }
                 Undo.RegisterCreatedObjectUndo(newPiece, "Create Cylinder Piece");
 #else
-            GameObject newPiece = Instantiate(prefab);
+                GameObject newPiece = Instantiate(prefab);
 #endif
                 // Set the tag of the instantiated prefab to "Obstacle"
                 newPiece.tag = "Obstacle";  // Tagging the prefab as "Obstacle"

@@ -6,6 +6,7 @@ public class SpinningObstacles : MonoBehaviour
     [SerializeField] private List<GameObject> obstacles = new List<GameObject>();
     [SerializeField] private float radius;
     [SerializeField] private float speed;
+    [SerializeField] private float xRotation = 90f; // New field to specify the x-rotation
 
     private float angleOffset;
     private float currentAngle = 0f;
@@ -20,7 +21,6 @@ public class SpinningObstacles : MonoBehaviour
     void Update()
     {
         Vector3 center = CalculateCenter();
-        
 
         currentAngle += speed * Time.deltaTime * 25f;
         for (int current = 0; current < obstacles.Count; current++)
@@ -37,7 +37,8 @@ public class SpinningObstacles : MonoBehaviour
             Vector3 direction = center - obstacles[current].transform.position;
             Quaternion lookRotation = Quaternion.LookRotation(direction, Vector3.up);
 
-            obstacles[current].transform.rotation = lookRotation * Quaternion.Euler(90, 0, 0);
+            // Apply the customizable x-rotation
+            obstacles[current].transform.rotation = lookRotation * Quaternion.Euler(xRotation, 0, 0);
         }
     }
 
@@ -58,3 +59,4 @@ public class SpinningObstacles : MonoBehaviour
         return count > 0 ? sum / count : Vector3.zero; // Average position (center)
     }
 }
+
