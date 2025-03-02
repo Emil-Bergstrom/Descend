@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.EventSystems;
 
 public class LevelSelectionMenu : MonoBehaviour
 {
@@ -43,10 +44,12 @@ public class LevelSelectionMenu : MonoBehaviour
 
             if (modelParent != null && levels[i].levelPreviewModel != null)
             {
-
                 GameObject preview = Instantiate(levels[i].levelPreviewModel, modelParent);
                 preview.transform.localPosition = Vector3.zero;
                 preview.transform.localScale = Vector3.one * 1.0f; // Adjust as needed
+
+                // Add EventTrigger for hover effects
+                AddEventTrigger(levelButton, preview);
             }
 
             // Lock levels that aren't unlocked yet
@@ -57,4 +60,37 @@ public class LevelSelectionMenu : MonoBehaviour
             levelButton.onClick.AddListener(() => GameManager.LoadScene(levelIndex));
         }
     }
+
+    void AddEventTrigger(Button button, GameObject preview)
+    {
+        EventTrigger trigger = button.gameObject.AddComponent<EventTrigger>();
+
+        EventTrigger.Entry pointerEnterEntry = new EventTrigger.Entry();
+        pointerEnterEntry.eventID = EventTriggerType.PointerEnter;
+        pointerEnterEntry.callback.AddListener((eventData) => { OnHoverEnter(button, preview); });
+        trigger.triggers.Add(pointerEnterEntry);
+
+        EventTrigger.Entry pointerExitEntry = new EventTrigger.Entry();
+        pointerExitEntry.eventID = EventTriggerType.PointerExit;
+        pointerExitEntry.callback.AddListener((eventData) => { OnHoverExit(button, preview); });
+        trigger.triggers.Add(pointerExitEntry);
+    }
+
+    void OnHoverEnter(Button button, GameObject preview)
+    {
+        if (button.interactable)
+        {
+            preview.transform.localScale *= 1.2f; // Scale up by 20%
+        }
+    }
+
+    void OnHoverExit(Button button, GameObject preview)
+    {
+        if (button.interactable)
+        {
+            preview.transform.localScale /= 1.2f; // Scale back to original size
+        }
+    }
 }
+
+

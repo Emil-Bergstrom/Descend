@@ -264,7 +264,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8.49939, y: 0.00015258789}
+  m_AnchoredPosition: {x: 8.49939, y: 0}
   m_SizeDelta: {x: 825.972, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &254143007
@@ -950,7 +950,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 636790606}
   m_HandleRect: {fileID: 636790605}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1502,14 +1502,8 @@ MonoBehaviour:
     levelPreviewModel: {fileID: 2967699284760061925, guid: 388b740f7906b1b4ab4bb69f4a0b7cb3, type: 3}
   - levelName: Level 4
     levelPreviewModel: {fileID: 3021199384441735918, guid: 49a222b06343c1b478e144dd7d8890a6, type: 3}
-  - levelName: Level 4
-    levelPreviewModel: {fileID: 3021199384441735918, guid: 49a222b06343c1b478e144dd7d8890a6, type: 3}
-  - levelName: Level 4
-    levelPreviewModel: {fileID: 3021199384441735918, guid: 49a222b06343c1b478e144dd7d8890a6, type: 3}
-  - levelName: Level 4
-    levelPreviewModel: {fileID: 3021199384441735918, guid: 49a222b06343c1b478e144dd7d8890a6, type: 3}
-  - levelName: Level 4
-    levelPreviewModel: {fileID: 3021199384441735918, guid: 49a222b06343c1b478e144dd7d8890a6, type: 3}
+  - levelName: Level 5
+    levelPreviewModel: {fileID: 1739153130918889006, guid: 277229067b269ba46a0c9a7b1d685454, type: 3}
 --- !u!114 &1666695627
 MonoBehaviour:
   m_ObjectHideFlags: 0
