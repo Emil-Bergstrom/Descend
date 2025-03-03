@@ -4,25 +4,20 @@ public class WindForce : MonoBehaviour
 {
     public float windStrength = 10f;  // Adjust force
     private WindZone windZone;  // Reference to the Wind Zone component
-
-    private void Start()
-    {
-        // Get the Wind Zone component attached to the same GameObject
-        windZone = GetComponent<WindZone>();
-        if (windZone == null)
-        {
-            Debug.LogError("WindZone component not found on the GameObject.");
-        }
-    }
-
     private float allMaxWindStrength;
-
     private void Start()
     {
         allMaxWindStrength = windStrength;
 
         bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 1) == 1;
         SetEasyMode(isEasyMode);
+
+        // Get the Wind Zone component attached to the same GameObject
+        windZone = GetComponent<WindZone>();
+        if (windZone == null)
+        {
+            Debug.LogError("WindZone component not found on the GameObject.");
+        }
     }
 
     private void OnTriggerStay(Collider other)
