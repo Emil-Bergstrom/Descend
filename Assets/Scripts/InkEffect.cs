@@ -30,7 +30,7 @@ public class InkEffect : MonoBehaviour
                 inkImage.transform.SetAsFirstSibling();
 
                 // Start fade-out effect
-                StartCoroutine(FadeOutAndDestroy(inkImage, 8f)); // Fades over 8 seconds
+                StartCoroutine(FadeOutAndDestroy(inkImage, 4f)); // Fades over 8 seconds
             }
         }
     }
