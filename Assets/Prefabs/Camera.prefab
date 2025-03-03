@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 3188253708733541601}
   - component: {fileID: 1167530378676506447}
   - component: {fileID: 6234693896483565125}
+  - component: {fileID: 9115392117213266799}
   m_Layer: 0
   m_Name: PlayerCamera
   m_TagString: MainCamera
@@ -125,8 +126,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2751220957973836787}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.45330766, y: 0.5426899, z: -0.45330843, w: 0.54268897}
-  m_LocalPosition: {x: -85.72476, y: 53.701355, z: 360.01932}
+  m_LocalRotation: {x: 0.4533072, y: -0.54269034, z: 0.45330814, w: 0.54268926}
+  m_LocalPosition: {x: -78.92379, y: 182.9932, z: 347.91708}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -240,6 +241,66 @@ MonoBehaviour:
   rotationSpeed: 3
   player: {fileID: 0}
   cameraFollow: {fileID: 0}
+--- !u!114 &9115392117213266799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2751220957973836787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 4261780130978984037}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1 &7081144324347431470
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,8 +359,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7510766663241660355}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.45330766, y: 0.5426899, z: -0.45330843, w: 0.54268897}
-  m_LocalPosition: {x: -85.72476, y: 53.701355, z: 360.01932}
+  m_LocalRotation: {x: 0.4533072, y: -0.54269034, z: 0.45330814, w: 0.54268926}
+  m_LocalPosition: {x: -78.92379, y: 182.9932, z: 347.91708}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

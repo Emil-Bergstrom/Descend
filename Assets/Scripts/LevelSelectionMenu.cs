@@ -23,6 +23,15 @@ public class LevelSelectionMenu : MonoBehaviour
         PopulateLevelButtons();
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            GameManager.LoadScene("Main Menu");
+        }
+
+    }
+
     void PopulateLevelButtons()
     {
         int levelAt = PlayerPrefs.GetInt("levelAt", 2); // Default to level 2

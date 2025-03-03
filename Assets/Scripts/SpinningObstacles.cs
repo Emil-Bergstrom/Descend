@@ -6,6 +6,7 @@ public class SpinningObstacles : MonoBehaviour
     [SerializeField] private List<GameObject> obstacles = new List<GameObject>();
     [SerializeField] private float radius;
     [SerializeField] private float speed;
+    private float allMaxFallSpeed;
     [SerializeField] private float xRotation = 90f; // New field to specify the x-rotation
 
     private float angleOffset;
@@ -15,6 +16,10 @@ public class SpinningObstacles : MonoBehaviour
     void Start()
     {
         angleOffset = 360f / obstacles.Count;
+
+        allMaxFallSpeed = speed;
+        bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 1) == 1;
+        SetEasyMode(isEasyMode);
     }
 
     // Update is called once per frame
@@ -57,6 +62,11 @@ public class SpinningObstacles : MonoBehaviour
         }
 
         return count > 0 ? sum / count : Vector3.zero; // Average position (center)
+    }
+
+    public void SetEasyMode(bool isEasyMode)
+    {
+        speed = isEasyMode ? allMaxFallSpeed * (3 / 5) : allMaxFallSpeed;
     }
 }
 

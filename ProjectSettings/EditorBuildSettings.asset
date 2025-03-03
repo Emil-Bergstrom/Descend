@@ -18,11 +18,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Desert.unity
     guid: bf99eaeca3446c340ac77e020de658fd
   - enabled: 1
-    path: Assets/Scenes/City.unity
-    guid: 77bd55f714eb39b448f7d2a0104ff526
-  - enabled: 1
     path: Assets/Scenes/Forest.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/City.unity
+    guid: 77bd55f714eb39b448f7d2a0104ff526
   - enabled: 1
     path: Assets/Scenes/Tropical.unity
     guid: 643067e496c109d49a26698257f1f1ee
