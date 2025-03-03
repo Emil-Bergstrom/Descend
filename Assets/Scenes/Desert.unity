@@ -114399,6 +114399,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4018648103688973782, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: speedLinesMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: f6a4f606e013e9841a706f3d8cbc168c, type: 2}
     - target: {fileID: 5845008909843130765, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.32
@@ -167672,6 +167676,34 @@ PrefabInstance:
       propertyPath: m_LookAt
       value: 
       objectReference: {fileID: 866464043}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -85.72476
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 53.701355
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 360.01932
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.54268897
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.45330766
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5426899
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.45330843
+      objectReference: {fileID: 0}
     - target: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: player
       value: 

@@ -49961,6 +49961,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4018648103688973782, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: speedLinesMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: f6a4f606e013e9841a706f3d8cbc168c, type: 2}
     - target: {fileID: 4931498713102910621, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_CollisionDetection
       value: 2

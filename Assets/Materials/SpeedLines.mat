@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Speed
+  m_Name: SpeedLines
   m_Shader: {fileID: 4800000, guid: b0dddc9f1ad500343a74284ca704e72d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -39,7 +39,7 @@ Material:
     - _SpeedLinesAnimation: 1
     - _SpeedLinesPower: 1
     - _SpeedLinesRadialScale: 0.1
-    - _SpeedLinesRemap: 0.9
+    - _SpeedLinesRemap: 0.8333333
     - _SpeedLinesTiling: 200
     m_Colors:
     - _Colour: {r: 1, g: 1, b: 1, a: 1}
