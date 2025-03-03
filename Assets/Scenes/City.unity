@@ -1974,7 +1974,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windStrength
-      value: -70
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windDirection.z
@@ -15853,7 +15853,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windStrength
-      value: -70
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 1279639397743635685, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: m_Size.x
@@ -59557,7 +59557,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windStrength
-      value: -70
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 1279639397743635685, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: m_Size.x
@@ -93540,7 +93540,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windStrength
-      value: -70
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 27680129229221471, guid: 8b38f77855d9e8c408f269a6db8a8a15, type: 3}
       propertyPath: windDirection.z

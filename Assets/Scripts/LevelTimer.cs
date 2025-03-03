@@ -9,7 +9,6 @@ public class LevelTimer : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentTimeText; // Reference to the UI Text element for current time
     [SerializeField] private TextMeshProUGUI attemptTimeText; // Reference to the UI Text element for current attempt time
 
-
     private void Start()
     {
         UpdateBestTimeText(); // Update the text when the level starts
@@ -61,10 +60,18 @@ public class LevelTimer : MonoBehaviour
         // Get the personal best time for the current level
         float personalBestTime = PlayerPrefs.GetFloat("Level" + currentLevelIndex + "BestTime", float.MaxValue);
 
-        // Update the UI Text element with the personal best time
-        if (bestTimeText != null)
+        // Check if the personal best time is still the default value
+        if (personalBestTime == float.MaxValue)
         {
-            bestTimeText.text = "BEST: " + personalBestTime.ToString("F2") + "s";
+            bestTimeText.text = "BEST: N/A";
+        }
+        else
+        {
+            // Update the UI Text element with the personal best time
+            if (bestTimeText != null)
+            {
+                bestTimeText.text = "BEST: " + personalBestTime.ToString("F2") + "s";
+            }
         }
     }
 
@@ -76,6 +83,7 @@ public class LevelTimer : MonoBehaviour
             currentTimeText.text = levelTimer.ToString("F2") + "s";
         }
     }
+
     private void UpdateAttemptTimeText()
     {
         // Update the UI Text element with the current attempt time
@@ -85,4 +93,6 @@ public class LevelTimer : MonoBehaviour
         }
     }
 }
+
+
 
