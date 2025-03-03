@@ -1,3 +1,4 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,11 @@ public class ThirdPersonCamera : MonoBehaviour
     [SerializeField] private float rotationSpeed;
     [SerializeField] private Transform player;
     [SerializeField] private Transform cameraFollow;
+    [SerializeField] private CinemachineVirtualCamera cinemachineCamera;
+
+    public float normalFOV = 60f; // Default FOV
+    public float zoomedFOV = 70f; // FOV when holding Space
+    public float fovSpeed = 5f;   // Speed of transition
 
     private float _yaw;
     private float _pitch;
@@ -18,6 +24,18 @@ public class ThirdPersonCamera : MonoBehaviour
 
         _yaw = cameraFollow.transform.eulerAngles.y;
         _pitch = cameraFollow.transform.eulerAngles.x;
+
+        // Increase the field of view of the camera
+        if (cinemachineCamera == null)
+            cinemachineCamera = GetComponent<CinemachineVirtualCamera>();
+
+        cinemachineCamera.m_Lens.FieldOfView = normalFOV; // Set initial FOV
+    }
+
+    void Update()
+    {
+        float targetFOV = Input.GetKey(KeyCode.Space) ? zoomedFOV : normalFOV;
+        cinemachineCamera.m_Lens.FieldOfView = Mathf.Lerp(cinemachineCamera.m_Lens.FieldOfView, targetFOV, Time.deltaTime * fovSpeed);
     }
 
     private void LateUpdate()

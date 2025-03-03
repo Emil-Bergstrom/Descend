@@ -446,6 +446,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 4931498713102910621}
   levelManager: {fileID: 0}
+  levelTimer: {fileID: 0}
   animator: {fileID: 575766368319484919}
 --- !u!54 &4931498713102910621
 Rigidbody:
@@ -494,6 +495,7 @@ MonoBehaviour:
   fastFallMultiplier: 1.5
   fallAccelerationRate: 100
   fastFallForce: 500
+  fastFallMovementMultiplier: 0.7
 --- !u!137 &5712143494246257473
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0

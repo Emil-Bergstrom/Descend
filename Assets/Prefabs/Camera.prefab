@@ -240,6 +240,10 @@ MonoBehaviour:
   rotationSpeed: 3
   player: {fileID: 0}
   cameraFollow: {fileID: 0}
+  cinemachineCamera: {fileID: 3132754842070044205}
+  normalFOV: 60
+  zoomedFOV: 90
+  fovSpeed: 5
 --- !u!1 &7081144324347431470
 GameObject:
   m_ObjectHideFlags: 0
