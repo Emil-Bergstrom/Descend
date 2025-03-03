@@ -9,6 +9,7 @@ public class GamePanels : MonoBehaviour
     [SerializeField] private GameObject completedPanel;
     [SerializeField] private TMPro.TextMeshProUGUI attemptText;
     [SerializeField] private GameObject defaultUI; // Reference to the default UI GameObject
+    [SerializeField] private Material speedLinesMaterial; // Reference to the speed lines material
     private LevelManager LevelManager;
 
     public static bool isPaused = false;
@@ -75,6 +76,8 @@ public class GamePanels : MonoBehaviour
         {
             defaultUI.SetActive(false);
         }
+
+        speedLinesMaterial.SetFloat("_SpeedLinesRemap", 1);
     }
 
     private void showPanel() 
