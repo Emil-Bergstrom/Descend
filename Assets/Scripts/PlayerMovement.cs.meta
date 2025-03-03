@@ -3,7 +3,11 @@ guid: 7c8a72243465c904bb4658ae445f903b
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - rb: {instanceID: 0}
+  - animator: {instanceID: 0}
+  - cameraTransform: {instanceID: 0}
+  - speedLinesMaterial: {fileID: 2100000, guid: f6a4f606e013e9841a706f3d8cbc168c, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
