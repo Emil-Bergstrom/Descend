@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: 3b904120f505959448169bbe304bee9e, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 4f6bc799f1323a0418a986dfb1a71115, type: 2}
   isGlobal: 1
   blendDistance: 0
   weight: 1
