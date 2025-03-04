@@ -66,7 +66,7 @@ public class SpinningObstacles : MonoBehaviour
 
     public void SetEasyMode(bool isEasyMode)
     {
-        speed = isEasyMode ? allMaxFallSpeed * (3 / 5) : allMaxFallSpeed;
+        speed = isEasyMode ? allMaxFallSpeed * (3.0f / 5.0f) : allMaxFallSpeed;
     }
 }
 
