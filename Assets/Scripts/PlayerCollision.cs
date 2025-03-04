@@ -28,11 +28,6 @@ public class PlayerCollision : MonoBehaviour
         {
             levelManager.RestartLevel();
         }
-        else if (collisionInfo.collider.tag == "Finish")
-        {
-            OnLevelComplete?.Invoke();
-            levelTimer.StopTimerAndSaveBestTime();
-        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -43,6 +38,12 @@ public class PlayerCollision : MonoBehaviour
             Debug.Log("Entered Start Area");
             isInStartArea = true;
             animator.SetBool("IsFalling", false);
+        }
+        // Check if the character entered the Finish area
+        if(other.CompareTag("Finish"))
+        {
+            OnLevelComplete?.Invoke();
+            levelTimer.StopTimerAndSaveBestTime();
         }
     }
 
@@ -67,3 +68,6 @@ public class PlayerCollision : MonoBehaviour
         canEnterArea = true; // Allow re-entry again
     }
 }
+
+
+
