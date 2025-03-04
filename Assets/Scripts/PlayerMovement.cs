@@ -9,7 +9,6 @@ public class PlayerMovement : MonoBehaviour
     public Transform cameraTransform;
     public Material speedLinesMaterial; // Reference to the speed lines material
     public float movementForce;
-    private float allMaxFallSpeed;
     public float maxFallSpeed; // Set the terminal velocity (max falling speed)
     public float fastFallMultiplier; // Multiplier for fast fall speed
     public float fallAccelerationRate; // Rate for both acceleration and deceleration
@@ -35,9 +34,9 @@ public class PlayerMovement : MonoBehaviour
         currentMaxFallSpeed = maxFallSpeed;
         targetMaxFallSpeed = maxFallSpeed;
 
-        allMaxFallSpeed = maxFallSpeed;
+        float allMaxFallSpeed = maxFallSpeed;
         bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 0) == 1;
-        SetEasyMode(isEasyMode);
+        maxFallSpeed = SetEasyMode.setEasyMode(isEasyMode, allMaxFallSpeed);
     }
 
     void FixedUpdate()
@@ -119,10 +118,5 @@ public class PlayerMovement : MonoBehaviour
 
         // Print current velocity
         Debug.Log($"Velocity: {rb.velocity}, Max Fall Speed: {currentMaxFallSpeed}");
-    }
-
-    public void SetEasyMode(bool isEasyMode)
-    {
-        maxFallSpeed = isEasyMode ? allMaxFallSpeed * (3f / 5f) : allMaxFallSpeed;
     }
 }

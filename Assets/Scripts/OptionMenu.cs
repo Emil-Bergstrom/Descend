@@ -75,6 +75,4 @@ public class OptionMenu : MonoBehaviour
         optionMenu.SetActive(true);
     }
 
-
-
 }

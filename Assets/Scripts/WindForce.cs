@@ -4,13 +4,12 @@ public class WindForce : MonoBehaviour
 {
     public float windStrength = 10f;  // Adjust force
     private WindZone windZone;  // Reference to the Wind Zone component
-    private float allMaxWindStrength;
+
     private void Start()
     {
-        allMaxWindStrength = windStrength;
-
-        bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 1) == 1;
-        SetEasyMode(isEasyMode);
+        float allMaxWindStrength = windStrength;
+        bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 0) == 1;
+        windStrength = SetEasyMode.setEasyMode(isEasyMode, allMaxWindStrength);
 
         // Get the Wind Zone component attached to the same GameObject
         windZone = GetComponent<WindZone>();
@@ -31,11 +30,6 @@ public class WindForce : MonoBehaviour
             Vector3 windDirection = transform.forward;  // Wind Zone's forward direction
             rb.AddForce(windDirection.normalized * (windStrength * 0.15f), ForceMode.Acceleration);
         }
-    }
-
-    void SetEasyMode(bool isEasyMode)
-    {
-        windStrength = isEasyMode ? allMaxWindStrength * (1f / 2f) : allMaxWindStrength;
     }
 }
 
