@@ -21,7 +21,7 @@ public class OptionMenu : MonoBehaviour
         easyMode.onValueChanged.AddListener(EasyModeChanged);
         colorMode.onValueChanged.AddListener(ColorModeChanged);
 
-        int easyModeIndex = PlayerPrefs.GetInt("EasyMode");
+        int easyModeIndex = PlayerPrefs.GetInt("EasyMode", 0);
         easyMode.value = easyModeIndex;
 
         int mode = PlayerPrefs.GetInt("ColorblindMode", 0);
