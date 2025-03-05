@@ -19,6 +19,27 @@ public class PlayerCollision : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         animator.SetBool("IsFalling", false);
+
+        SetRagdoll(false);
+    }
+
+    void SetRagdoll(bool active)
+    {
+
+        animator.enabled = !active;
+        Collider[] colliders = this.gameObject.GetComponentsInChildren<Collider>();
+        
+
+
+        foreach (Collider c in colliders)
+        {
+            c.isTrigger = !active;
+            c.enabled = active;
+        }
+
+        this.gameObject.GetComponent<BoxCollider>().enabled = !active;
+        this.gameObject.GetComponent<BoxCollider>().isTrigger = active;
+
     }
 
     // Restart the game when the player collides with an obstacle
@@ -26,7 +47,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collisionInfo.collider.tag == "Obstacle")
         {
-            levelManager.RestartLevel();
+            SetRagdoll(true);
         }
     }
 

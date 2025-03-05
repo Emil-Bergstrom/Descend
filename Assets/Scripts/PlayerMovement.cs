@@ -37,7 +37,11 @@ public class PlayerMovement : MonoBehaviour
         float allMaxFallSpeed = maxFallSpeed;
         bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 0) == 1;
         maxFallSpeed = SetEasyMode.setEasyMode(isEasyMode, allMaxFallSpeed);
+
+        
     }
+
+    
 
     void FixedUpdate()
     {
