@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class ThirdPersonCamera : MonoBehaviour
 {
-    [SerializeField] private float rotationSpeed;
+    [SerializeField] public float rotationSpeed;
     [SerializeField] private Transform player;
     [SerializeField] private Transform cameraFollow;
     [SerializeField] private CinemachineVirtualCamera cinemachineCamera;
+    public bool isRagdoll = false;
 
     public float normalFOV = 60f; // Default FOV
     public float zoomedFOV = 70f; // FOV when holding Space
@@ -19,6 +20,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void Start()
     {
+       
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
@@ -34,6 +36,10 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void Update()
     {
+        if (isRagdoll)
+        {
+            rotationSpeed = 0;
+        }
         float targetFOV = Input.GetKey(KeyCode.Space) ? zoomedFOV : normalFOV;
         cinemachineCamera.m_Lens.FieldOfView = Mathf.Lerp(cinemachineCamera.m_Lens.FieldOfView, targetFOV, Time.deltaTime * fovSpeed);
     }

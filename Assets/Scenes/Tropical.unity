@@ -12369,6 +12369,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4124491058673629305, guid: 960b269cf951bfb4baaa37255368b49f, type: 3}
   m_PrefabInstance: {fileID: 343610856}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &444342223 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+  m_PrefabInstance: {fileID: 1222599347667131022}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f540bdcd1db0d6d4b938f8563fa73ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &444929204
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68880,6 +68891,14 @@ PrefabInstance:
     - target: {fileID: 6509517915937649463, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: camera
+      value: 
+      objectReference: {fileID: 444342223}
+    - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: levelTimer

@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private float targetMaxFallSpeed;
     private float movementMultiplier = 1f;
 
+
     int movingDirection;
 
     void Start()
@@ -41,7 +42,7 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
-    
+
 
     void FixedUpdate()
     {
@@ -58,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
         right.Normalize();
 
         movementMultiplier = (Input.GetKey(KeyCode.Space)) ? fastFallMovementMultiplier : 1f;
-
+        
         if (Input.GetKey("up") || Input.GetKey("w"))
         {
             rb.AddForce(forward * movementForce * movementMultiplier * Time.deltaTime);
@@ -99,7 +100,7 @@ public class PlayerMovement : MonoBehaviour
         {
             targetMaxFallSpeed = maxFallSpeed;
         }
-
+        
         currentMaxFallSpeed = Mathf.MoveTowards(currentMaxFallSpeed, targetMaxFallSpeed, fallAccelerationRate * Time.fixedDeltaTime);
 
         // Clamp fall speed

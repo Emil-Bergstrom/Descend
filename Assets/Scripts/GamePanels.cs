@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GamePanels : MonoBehaviour
 {
+    [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject completedPanel;
     [SerializeField] private TMPro.TextMeshProUGUI attemptText;
@@ -13,6 +14,7 @@ public class GamePanels : MonoBehaviour
     private LevelManager LevelManager;
 
     public static bool isPaused = false;
+    public bool isGameOver = false;
     private GameObject activePanel;
     private int nextSceneLoad;
 
@@ -28,21 +30,37 @@ public class GamePanels : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (activePanel != completedPanel)
+        if(activePanel != gameOverPanel)
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (isGameOver)
             {
-                if (pausePanel.activeSelf)
+                GameOver();
+            }
+            if (activePanel != completedPanel)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape))
                 {
-                    Resume();
-                }
-                else
-                {
-                    Pause();
+                    if (pausePanel.activeSelf)
+                    {
+                        Resume();
+                    }
+                    else
+                    {
+                        Pause();
+                    }
                 }
             }
         }
+        
 
+    }
+
+    public void GameOver()
+    {
+        activePanel = gameOverPanel;
+        activePanel.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void Pause()

@@ -30,6 +30,11 @@ public class LevelTimer : MonoBehaviour
         isTiming = true; // Start the timer
     }
 
+    public void StopTimer()
+    {
+        isTiming = false;
+    }
+
     public void StopTimerAndSaveBestTime()
     {
         isTiming = false; // Stop the timer

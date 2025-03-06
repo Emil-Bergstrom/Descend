@@ -7,13 +7,18 @@ public class PlayerCollision : MonoBehaviour
     public static event Action OnLevelComplete;
 
     public Rigidbody rb;
+    [SerializeField] private GamePanels gamePanel;
     [SerializeField] private LevelManager levelManager;
     [SerializeField] private LevelTimer levelTimer; // Reference to the LevelTimer script
+    [SerializeField] private ThirdPersonCamera camera;
+    public bool isRagdoll = false;
 
     public Animator animator;
 
     private bool isInStartArea = false;  // Flag to track if the character is in the start area
     private bool canEnterArea = true;    // Flag to control when the area can be entered again
+    private PlayerMovement playerMovement;
+    
 
     private void Start()
     {
@@ -25,11 +30,11 @@ public class PlayerCollision : MonoBehaviour
 
     void SetRagdoll(bool active)
     {
-
+        isRagdoll = active;
         animator.enabled = !active;
         Collider[] colliders = this.gameObject.GetComponentsInChildren<Collider>();
         
-
+        
 
         foreach (Collider c in colliders)
         {
@@ -48,6 +53,9 @@ public class PlayerCollision : MonoBehaviour
         if (collisionInfo.collider.tag == "Obstacle")
         {
             SetRagdoll(true);
+            levelTimer.StopTimer();
+            camera.isRagdoll = true;
+            gamePanel.isGameOver = true;
         }
     }
 
@@ -61,7 +69,7 @@ public class PlayerCollision : MonoBehaviour
             animator.SetBool("IsFalling", false);
         }
         // Check if the character entered the Finish area
-        if(other.CompareTag("Finish"))
+        if(other.CompareTag("Finish") && !(isRagdoll))
         {
             OnLevelComplete?.Invoke();
             levelTimer.StopTimerAndSaveBestTime();
