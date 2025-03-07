@@ -28,7 +28,7 @@ public class WindForce : MonoBehaviour
         {
             // Apply force in the direction of the Wind Zone
             Vector3 windDirection = transform.forward;  // Wind Zone's forward direction
-            rb.AddForce(windDirection.normalized * (windStrength * 0.15f), ForceMode.Acceleration);
+            rb.AddForce(windDirection.normalized * (windStrength), ForceMode.Acceleration);
         }
     }
 }
