@@ -6,10 +6,13 @@ public class CannonSpawner : MonoBehaviour
     public GameObject cannonballPrefab; // Assign the prefab in Inspector
     public Transform spawnPoint; // Assign the empty GameObject as the spawn location
     public float fireRate = 2f; // Base time between shots
-    public float fireRateVariation = 0.5f; // Variation in time between shots
-
     void Start()
     {
+        bool isEasyMode = PlayerPrefs.GetInt("EasyMode", 0) == 1;
+        if (isEasyMode)
+        {
+            fireRate = fireRate*(5.0f/3.0f);
+        }
         StartCoroutine(FireCannonballs());
     }
 
@@ -18,13 +21,13 @@ public class CannonSpawner : MonoBehaviour
         while (true)
         {
             SpawnCannonball();
-            float randomFireRate = fireRate + Random.Range(-fireRateVariation, fireRateVariation);
-            yield return new WaitForSeconds(randomFireRate);
+            yield return new WaitForSeconds(fireRate);
         }
     }
 
     void SpawnCannonball()
     {
+
         Instantiate(cannonballPrefab, spawnPoint.position, spawnPoint.rotation);
     }
 }
