@@ -47,9 +47,24 @@ public class LevelSelectionMenu : MonoBehaviour
             // Set Level Name
             levelText.text = levels[i].levelName;
 
+            TMP_Text Medals = buttonInstance.transform.Find("Medals").GetComponent<TMP_Text>();
+
+            //Get Medals done for that Level ○● 🥈🏅🥉
+            int bestMedal = PlayerPrefs.GetInt("Level" + i + "BestMedal", 0);
+
+            if(bestMedal == 3){Medals.text = "● ● ●";}
+            else if(bestMedal == 2){Medals.text = "● ● ○";}
+            else if(bestMedal == 1){Medals.text = "● ○ ○";}
+            else{Medals.text = "○ ○ ○";}
+            Debug.Log("Level " + i + "medal" + bestMedal);
+
             // Set 3D Model Preview
             Transform modelHolder = buttonInstance.transform.Find("ModelHolder");
             Transform modelParent = modelHolder.transform.Find("ModelParent");
+
+            //Set Medals
+
+
 
             if (modelParent != null && levels[i].levelPreviewModel != null)
             {

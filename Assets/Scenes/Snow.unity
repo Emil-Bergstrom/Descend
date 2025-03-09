@@ -13911,9 +13911,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac631178a03eb1d40b87523e0473cf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFinished: 0
   bestTimeText: {fileID: 931777680}
   currentTimeText: {fileID: 850075312}
   attemptTimeText: {fileID: 213458463}
+  timeForMedals: {fileID: 1218028310}
+  goldTime: 0
+  silverTime: 100
+  bronzeTime: 200
+  currentMedal: 0
 --- !u!4 &755379150
 Transform:
   m_ObjectHideFlags: 0
@@ -25112,6 +25118,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2546228292092996100, guid: 03e7f6e9666effd47a0503452842ef35, type: 3}
   m_PrefabInstance: {fileID: 1263399524}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1218028310 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1436944252312289888, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 657375958579372704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1220080116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42476,7 +42493,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 185.7472
+      value: 185.7732
       objectReference: {fileID: 0}
     - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -42524,7 +42541,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 185.7472
+      value: 185.7732
       objectReference: {fileID: 0}
     - target: {fileID: 8040576170491991580, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -42624,7 +42641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5845008909843130765, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 368.994
+      value: 369.02
       objectReference: {fileID: 0}
     - target: {fileID: 5845008909843130765, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_LocalPosition.z

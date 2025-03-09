@@ -18561,6 +18561,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: d34e8533c8de8ec45869f9144584d929, type: 3}
   m_PrefabInstance: {fileID: 2010741131}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &376876566 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1436944252312289888, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 1075538105}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &377285461 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1279437348525638701, guid: e2e682b966e3f644392ffbfab511e0e2, type: 3}
@@ -59370,9 +59381,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac631178a03eb1d40b87523e0473cf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFinished: 0
   bestTimeText: {fileID: 1075538109}
   currentTimeText: {fileID: 1075538108}
   attemptTimeText: {fileID: 1075538107}
+  timeForMedals: {fileID: 376876566}
+  goldTime: 15
+  silverTime: 10
+  bronzeTime: 5
+  currentMedal: 0
 --- !u!4 &1211718652
 Transform:
   m_ObjectHideFlags: 0
