@@ -167882,6 +167882,10 @@ PrefabInstance:
       propertyPath: m_LookAt
       value: 
       objectReference: {fileID: 866464043}
+    - target: {fileID: 3132754842070044205, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: m_Lens.FieldOfView
+      value: 66.49278
+      objectReference: {fileID: 0}
     - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -85.72476
@@ -167909,6 +167913,10 @@ PrefabInstance:
     - target: {fileID: 4261780130978984037, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.45330843
+      objectReference: {fileID: 0}
+    - target: {fileID: 6146540348938496208, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+      propertyPath: field of view
+      value: 66.49278
       objectReference: {fileID: 0}
     - target: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: player
