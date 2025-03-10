@@ -8,13 +8,11 @@ public class SoundMixerManager : MonoBehaviour
 {
     [SerializeField] private AudioMixer audioMixer;
 
-    public void SetMusicVolume(float volume)
+    void Start()
     {
-        audioMixer.SetFloat("musicVolume", Mathf.Log10(volume) * 20);
+        // Load saved setting (if available)
+        audioMixer.SetFloat("musicVolume", Mathf.Log10(PlayerPrefs.GetFloat("MusicVolume", 1f)) * 20);
+        audioMixer.SetFloat("soundFXVolume", Mathf.Log10(PlayerPrefs.GetFloat("SoundFXVolume", 1f)) * 20);
     }
-
-    public void SetSoundFXVolume(float volume)
-    {
-        audioMixer.SetFloat("soundFXVolume", Mathf.Log10(volume) * 20);
-    }
+ 
 }

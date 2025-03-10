@@ -5,6 +5,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Audio;
+using static UnityEngine.ParticleSystem;
+using Unity.Burst.CompilerServices;
+using Unity.VisualScripting;
+using UnityEngine.Rendering;
 
 public class OptionMenu : MonoBehaviour
 {
@@ -27,9 +31,14 @@ public class OptionMenu : MonoBehaviour
         MainMenuPanel();
         colorMode.onValueChanged.AddListener(ColorModeChanged);
         easyModeToggle.onValueChanged.AddListener(EasyModeChanged);
+        musicSlider.onValueChanged.AddListener(MusicVolumeChanged);
+        soundFXSlider.onValueChanged.AddListener(SoundFXVolumeChanged);
 
-        musicSlider.value = audioMixer.GetFloat("musicVolume", out float musicVolume) ? Mathf.Pow(10, musicVolume / 20) : 1;
-        soundFXSlider.value = audioMixer.GetFloat("soundFXVolume", out float soundFXVolume) ? Mathf.Pow(10, soundFXVolume / 20) : 1;
+        float musicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        musicSlider.value = musicVolume;
+
+        float soundFXVolume = PlayerPrefs.GetFloat("SoundFXVolume", 1f);
+        soundFXSlider.value = soundFXVolume;
 
 
         int easyModeIndex = PlayerPrefs.GetInt("EasyMode", 0);
@@ -74,6 +83,22 @@ public class OptionMenu : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    void MusicVolumeChanged(float volume)
+    {
+        float volumeDB = Mathf.Log10(volume) * 20;
+        audioMixer.SetFloat("musicVolume", volumeDB);
+        PlayerPrefs.SetFloat("MusicVolume", volume);
+        PlayerPrefs.Save();
+    }
+
+    void SoundFXVolumeChanged(float volume)
+    {
+        float volumeDB = Mathf.Log10(volume) * 20;
+        audioMixer.SetFloat("soundFXVolume", volumeDB);
+        PlayerPrefs.SetFloat("SoundFXVolume", volume);
+        PlayerPrefs.Save();
+    }
+
     public void MainMenuPanel()
     { 
         optionMenu.SetActive(false);
@@ -85,5 +110,5 @@ public class OptionMenu : MonoBehaviour
         mainMenu.SetActive(false);
         optionMenu.SetActive(true);
     }
-
+    
 }
