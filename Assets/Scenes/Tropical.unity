@@ -18063,9 +18063,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac631178a03eb1d40b87523e0473cf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFinished: 0
   bestTimeText: {fileID: 864694290}
   currentTimeText: {fileID: 940926971}
   attemptTimeText: {fileID: 777170348}
+  timeForMedals: {fileID: 0}
+  goldTime: 16.8
+  silverTime: 19.2
+  bronzeTime: 21.6
+  currentMedal: 0
+  personalBestMedal: 0
 --- !u!4 &643598536
 Transform:
   m_ObjectHideFlags: 0

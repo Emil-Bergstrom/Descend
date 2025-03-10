@@ -41,7 +41,7 @@ public class LevelTimer : MonoBehaviour
     private void SetMedalText()
     {
         if (timeForMedals != null){
-            timeForMedals.text = "Bronze : " + bronzeTime + " s\nSilver : " + silverTime+ " s\nGold : " + goldTime + " s";
+            timeForMedals.text = bronzeTime + " s       " + silverTime + " s       " + goldTime + " s";
         }
     }
 
