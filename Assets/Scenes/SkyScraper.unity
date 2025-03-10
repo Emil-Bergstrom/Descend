@@ -36757,9 +36757,9 @@ MonoBehaviour:
   currentTimeText: {fileID: 1763512794}
   attemptTimeText: {fileID: 584045178}
   timeForMedals: {fileID: 78081597}
-  goldTime: 0
-  silverTime: 0
-  bronzeTime: 0
+  goldTime: 15.5
+  silverTime: 16.3
+  bronzeTime: 17.1
   currentMedal: 0
   personalBestMedal: 0
 --- !u!4 &992941077
@@ -41558,6 +41558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0964529155d72f5429faf09eacbc2b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finishSound: {fileID: 0}
 --- !u!1001 &1133683717
 PrefabInstance:
   m_ObjectHideFlags: 0
