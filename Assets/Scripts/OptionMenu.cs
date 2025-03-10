@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UI;
+using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Audio;
 
 public class OptionMenu : MonoBehaviour
 {
@@ -15,12 +16,21 @@ public class OptionMenu : MonoBehaviour
 
     [SerializeField] private ColorblindMode colorblindMode;
 
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider soundFXSlider;
+    [SerializeField] private AudioMixer audioMixer;
+
+
     // Start is called before the first frame update
     void Start()
     {
         MainMenuPanel();
         colorMode.onValueChanged.AddListener(ColorModeChanged);
         easyModeToggle.onValueChanged.AddListener(EasyModeChanged);
+
+        musicSlider.value = audioMixer.GetFloat("musicVolume", out float musicVolume) ? Mathf.Pow(10, musicVolume / 20) : 1;
+        soundFXSlider.value = audioMixer.GetFloat("soundFXVolume", out float soundFXVolume) ? Mathf.Pow(10, soundFXVolume / 20) : 1;
+
 
         int easyModeIndex = PlayerPrefs.GetInt("EasyMode", 0);
         easyModeToggle.isOn = easyModeIndex == 1;
