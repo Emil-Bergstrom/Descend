@@ -59386,10 +59386,11 @@ MonoBehaviour:
   currentTimeText: {fileID: 1075538108}
   attemptTimeText: {fileID: 1075538107}
   timeForMedals: {fileID: 376876566}
-  goldTime: 15
-  silverTime: 10
-  bronzeTime: 5
+  goldTime: 1
+  silverTime: 2
+  bronzeTime: 200
   currentMedal: 0
+  personalBestMedal: 0
 --- !u!4 &1211718652
 Transform:
   m_ObjectHideFlags: 0
@@ -77853,6 +77854,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ebee340de387f334f9ac44e044abd8fb, type: 3}
+--- !u!1001 &1588938264
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 297717452005275603, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203233294121853116, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203233294121853116, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1ae5e05ddfdb4b54498c30f98371bcde, type: 3}
+    - target: {fileID: 4341351121503161602, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
+      propertyPath: m_Name
+      value: Music
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 358c86d6cfabdad41a30857358da85e0, type: 3}
 --- !u!1001 &1590048664
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -105081,3 +105147,4 @@ SceneRoots:
   - {fileID: 1075538105}
   - {fileID: 1211718652}
   - {fileID: 1265645794}
+  - {fileID: 1588938264}

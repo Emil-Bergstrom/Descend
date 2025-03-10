@@ -22,6 +22,7 @@ public class PlayerCollision : MonoBehaviour
 
     private void Start()
     {
+        animator.enabled = true;
         animator = GetComponent<Animator>();
         animator.SetBool("IsFalling", false);
 
@@ -30,8 +31,6 @@ public class PlayerCollision : MonoBehaviour
 
     void SetRagdoll(bool active)
     {
-        isRagdoll = active;
-        animator.enabled = !active;
         Collider[] colliders = this.gameObject.GetComponentsInChildren<Collider>();
         
         
@@ -42,25 +41,25 @@ public class PlayerCollision : MonoBehaviour
             c.enabled = active;
         }
 
-        this.gameObject.GetComponent<BoxCollider>().enabled = !active;
+        this.gameObject.GetComponent<BoxCollider>().enabled = true;
         this.gameObject.GetComponent<BoxCollider>().isTrigger = active;
 
     }
 
-    // Restart the game when the player collides with an obstacle
-    void OnCollisionEnter(Collision collisionInfo)
+    public void OnObstacleCollision()
     {
-        if (collisionInfo.collider.tag == "Obstacle")
-        {
-            SetRagdoll(true);
-            levelTimer.StopTimer();
-            camera.isRagdoll = true;
-            gamePanel.isGameOver = true;
-        }
+        SetRagdoll(true);
+        levelTimer.StopTimer();
+        isRagdoll = true;
+        camera.isRagdoll = true;
+        gamePanel.isGameOver = true;
+        animator.enabled = false;
+
     }
 
     private void OnTriggerEnter(Collider other)
     {
+
         // Check if the character entered the StartAndEnd area
         if (other.CompareTag("StartAndEnd") && !isInStartArea && canEnterArea)
         {
@@ -84,6 +83,9 @@ public class PlayerCollision : MonoBehaviour
             Debug.Log("Exited Start Area");
             animator.SetBool("IsFalling", true);
             isInStartArea = false; // Set flag to false when the character exits
+
+            this.gameObject.GetComponent<BoxCollider>().enabled = false;
+            SetRagdoll(true);
 
             levelTimer.StartTimer();
             StartCoroutine(DelayReentry());

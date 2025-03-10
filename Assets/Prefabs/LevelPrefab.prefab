@@ -292,9 +292,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac631178a03eb1d40b87523e0473cf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFinished: 0
   bestTimeText: {fileID: 3207661209393871449}
   currentTimeText: {fileID: 8436420090393568835}
   attemptTimeText: {fileID: 2661088441928673921}
+  timeForMedals: {fileID: 0}
+  goldTime: 0
+  silverTime: 0
+  bronzeTime: 0
+  currentMedal: 0
+  personalBestMedal: 0
 --- !u!1001 &2553172501318087961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -421,6 +428,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: camera
+      value: 
+      objectReference: {fileID: 2421107794337603847}
+    - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
+      propertyPath: gamePanel
+      value: 
+      objectReference: {fileID: 3297806404781011394}
     - target: {fileID: 8298167738190391008, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: levelTimer
       value: 
@@ -574,6 +589,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3297806404781011394 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8699978261284493404, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
+  m_PrefabInstance: {fileID: 6158849861966981534}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b48ae5ae896e6c44b18f0a6f9e7398d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &5272393989285409761 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2041238078194162303, guid: 2df1df6a290a286408d10b0f04feabad, type: 3}
@@ -640,7 +666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6146540348938496208, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: field of view
-      value: 60
+      value: 60.05311
       objectReference: {fileID: 0}
     - target: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
       propertyPath: player
@@ -732,3 +758,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8360572123933743784, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
   m_PrefabInstance: {fileID: 8583743959205859138}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2421107794337603847 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6234693896483565125, guid: 2ee36d677e1439447b11605482acac9e, type: 3}
+  m_PrefabInstance: {fileID: 8583743959205859138}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f540bdcd1db0d6d4b938f8563fa73ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

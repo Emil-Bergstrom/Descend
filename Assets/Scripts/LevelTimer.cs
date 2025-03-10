@@ -19,6 +19,7 @@ public class LevelTimer : MonoBehaviour
 
     
     public int currentMedal = 0;
+    public int personalBestMedal = 0;
 
 
     private void Start()
@@ -71,6 +72,8 @@ public class LevelTimer : MonoBehaviour
         else if (levelTimer <= bronzeTime){currentMedal = 1;}
 
         Debug.Log("Current Medal: " + currentMedal);
+        Debug.Log("Index : " + currentLevelIndex);
+
 
         // Get the personal best time for the current level
         float personalBestTime = PlayerPrefs.GetFloat("Level" + currentLevelIndex + "BestTime", float.MaxValue);
@@ -82,22 +85,20 @@ public class LevelTimer : MonoBehaviour
         // Check if the current time is better than the personal best time
         if (levelTimer < personalBestTime)
         {
+            personalBestTime = levelTimer;
             // Save the new personal best time
             PlayerPrefs.SetFloat("Level" + currentLevelIndex + "BestTime", levelTimer);
             Debug.Log("New personal best time: " + levelTimer);
-
-            // Check and assign new best medal if needed
-            if (personalBestMedal <= goldTime){personalBestMedal = 3;}
-            else if (personalBestMedal <= silverTime){personalBestMedal = 2;}
-            else if (personalBestMedal <= bronzeTime){personalBestMedal = 1;}
-
-            // Update best medal
-            PlayerPrefs.SetInt("Level" + currentLevelIndex + "BestMedal", personalBestMedal);
-            if(currentMedal > 0){Debug.Log("New personal best Medal: " + currentMedal);}
-
         }
 
+        // Check and assign new best medal if needed
+        if (levelTimer <= goldTime){personalBestMedal = 3;}
+            else if (levelTimer <= silverTime){personalBestMedal = 2;}
+            else if (levelTimer <= bronzeTime){personalBestMedal = 1;}
+
         Debug.Log("Best Medal:" + personalBestMedal);
+
+        PlayerPrefs.SetInt("Level" + currentLevelIndex + "BestMedal", personalBestMedal);
 
 
         UpdateBestTimeText(); // Update the text with the new best time
