@@ -2,27 +2,38 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UI;
+using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Audio;
 
 public class OptionMenu : MonoBehaviour
 {
     [SerializeField] private GameObject optionMenu;
     [SerializeField] private GameObject mainMenu;
-    [SerializeField] private TMP_Dropdown easyMode;
+    [SerializeField] private Toggle easyModeToggle;
+
     [SerializeField] private TMP_Dropdown colorMode;
 
     [SerializeField] private ColorblindMode colorblindMode;
+
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider soundFXSlider;
+    [SerializeField] private AudioMixer audioMixer;
+
 
     // Start is called before the first frame update
     void Start()
     {
         MainMenuPanel();
-        easyMode.onValueChanged.AddListener(EasyModeChanged);
         colorMode.onValueChanged.AddListener(ColorModeChanged);
+        easyModeToggle.onValueChanged.AddListener(EasyModeChanged);
+
+        musicSlider.value = audioMixer.GetFloat("musicVolume", out float musicVolume) ? Mathf.Pow(10, musicVolume / 20) : 1;
+        soundFXSlider.value = audioMixer.GetFloat("soundFXVolume", out float soundFXVolume) ? Mathf.Pow(10, soundFXVolume / 20) : 1;
+
 
         int easyModeIndex = PlayerPrefs.GetInt("EasyMode", 0);
-        easyMode.value = easyModeIndex;
+        easyModeToggle.isOn = easyModeIndex == 1;
 
         int mode = PlayerPrefs.GetInt("ColorblindMode", 0);
         colorMode.value = mode;
@@ -41,14 +52,14 @@ public class OptionMenu : MonoBehaviour
         }
     }
 
-    void EasyModeChanged(int index)
+    void EasyModeChanged(bool isOn)
     {
-        if (easyMode.options[index].text == "On")
+        if (isOn)
         {
             Debug.Log("Easy Mode is On");
             PlayerPrefs.SetInt("EasyMode", 1);
         }
-        else if (easyMode.options[index].text == "Off")
+        else
         {
             Debug.Log("Easy Mode is Off");
             PlayerPrefs.SetInt("EasyMode", 0);
