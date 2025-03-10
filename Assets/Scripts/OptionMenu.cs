@@ -9,7 +9,8 @@ public class OptionMenu : MonoBehaviour
 {
     [SerializeField] private GameObject optionMenu;
     [SerializeField] private GameObject mainMenu;
-    [SerializeField] private TMP_Dropdown easyMode;
+    [SerializeField] private Toggle easyModeToggle;
+
     [SerializeField] private TMP_Dropdown colorMode;
 
     [SerializeField] private ColorblindMode colorblindMode;
@@ -18,11 +19,11 @@ public class OptionMenu : MonoBehaviour
     void Start()
     {
         MainMenuPanel();
-        easyMode.onValueChanged.AddListener(EasyModeChanged);
         colorMode.onValueChanged.AddListener(ColorModeChanged);
+        easyModeToggle.onValueChanged.AddListener(EasyModeChanged);
 
         int easyModeIndex = PlayerPrefs.GetInt("EasyMode", 0);
-        easyMode.value = easyModeIndex;
+        easyModeToggle.isOn = easyModeIndex == 1;
 
         int mode = PlayerPrefs.GetInt("ColorblindMode", 0);
         colorMode.value = mode;
@@ -41,14 +42,14 @@ public class OptionMenu : MonoBehaviour
         }
     }
 
-    void EasyModeChanged(int index)
+    void EasyModeChanged(bool isOn)
     {
-        if (easyMode.options[index].text == "On")
+        if (isOn)
         {
             Debug.Log("Easy Mode is On");
             PlayerPrefs.SetInt("EasyMode", 1);
         }
-        else if (easyMode.options[index].text == "Off")
+        else
         {
             Debug.Log("Easy Mode is Off");
             PlayerPrefs.SetInt("EasyMode", 0);
