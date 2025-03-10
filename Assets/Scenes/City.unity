@@ -59386,10 +59386,11 @@ MonoBehaviour:
   currentTimeText: {fileID: 1075538108}
   attemptTimeText: {fileID: 1075538107}
   timeForMedals: {fileID: 376876566}
-  goldTime: 15
-  silverTime: 10
-  bronzeTime: 5
+  goldTime: 1
+  silverTime: 2
+  bronzeTime: 200
   currentMedal: 0
+  personalBestMedal: 0
 --- !u!4 &1211718652
 Transform:
   m_ObjectHideFlags: 0

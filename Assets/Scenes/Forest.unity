@@ -73768,6 +73768,7 @@ MonoBehaviour:
   silverTime: 15
   bronzeTime: 20
   currentMedal: 0
+  personalBestMedal: 0
 --- !u!4 &1024152784
 Transform:
   m_ObjectHideFlags: 0
@@ -153509,7 +153510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Size.x
-      value: 0.46317625
+      value: 0.13181195
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Size.y
@@ -153517,11 +153518,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Size.z
-      value: 0.44377592
+      value: 0.100856006
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Center.x
-      value: 0.0049749566
+      value: 0.008784946
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Center.y
@@ -153529,7 +153530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2795834973753362921, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: m_Center.z
-      value: 0.044335075
+      value: 0.016132642
       objectReference: {fileID: 0}
     - target: {fileID: 4018648103688973782, guid: 4780d6c7a12589043a5799b200939af9, type: 3}
       propertyPath: speedLinesMaterial

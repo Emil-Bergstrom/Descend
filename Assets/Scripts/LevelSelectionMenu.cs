@@ -38,6 +38,7 @@ public class LevelSelectionMenu : MonoBehaviour
 
         for (int i = 0; i < levels.Count; i++)
         {
+            
             GameObject buttonInstance = Instantiate(levelButtonPrefab, buttonContainer);
             buttonInstance.transform.localScale = Vector3.one;
 
@@ -47,16 +48,37 @@ public class LevelSelectionMenu : MonoBehaviour
             // Set Level Name
             levelText.text = levels[i].levelName;
 
-            TMP_Text Medals = buttonInstance.transform.Find("Medals").GetComponent<TMP_Text>();
-
             //Get Medals done for that Level ○● 🥈🏅🥉
-            int bestMedal = PlayerPrefs.GetInt("Level" + i + "BestMedal", 0);
+            int levelBuildIndex = i + 2;
 
-            if(bestMedal == 3){Medals.text = "● ● ●";}
-            else if(bestMedal == 2){Medals.text = "● ● ○";}
-            else if(bestMedal == 1){Medals.text = "● ○ ○";}
-            else{Medals.text = "○ ○ ○";}
-            Debug.Log("Level " + i + "medal" + bestMedal);
+            int bestMedal = PlayerPrefs.GetInt("Level" + levelBuildIndex + "BestMedal", 0);
+            GameObject medals = levelButton.transform.Find("Medals")?.gameObject;
+            GameObject bronzeImage = medals.transform.Find("BronzeMedal")?.gameObject;
+            GameObject silverImage = medals.transform.Find("SilverMedal")?.gameObject;
+            GameObject goldImage = medals.transform.Find("GoldMedal")?.gameObject;
+
+           if(bestMedal >= 1){
+
+                bronzeImage.SetActive(true);
+
+                if(bestMedal >= 2){
+
+                    silverImage.SetActive(true);
+
+                    if(bestMedal == 3){
+
+                        goldImage.SetActive(true);
+
+                    }
+                }
+            }else{
+                bronzeImage.SetActive(false);
+                silverImage.SetActive(false);
+                goldImage.SetActive(false);
+
+            }
+                      
+            
 
             // Set 3D Model Preview
             Transform modelHolder = buttonInstance.transform.Find("ModelHolder");
